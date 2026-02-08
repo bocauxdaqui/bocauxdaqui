@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Accueil</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+
+</head>
+<script>
+// Gestion de la vignette dépliante
+document.addEventListener('DOMContentLoaded', function() {
+    const vignetteDepliable = document.querySelector('.vignette.depliable');
+    const vignetteTrigger = vignetteDepliable.querySelector('.vignette-trigger');
+    
+    vignetteTrigger.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Fermer si déjà ouvert
+        if (vignetteDepliable.classList.contains('active')) {
+            vignetteDepliable.classList.remove('active');
+            return;
+        }
+        
+        // Fermer d'abord s'il y a d'autres ouverts
+        document.querySelectorAll('.vignette.depliable.active').forEach(item => {
+            if (item !== vignetteDepliable) {
+                item.classList.remove('active');
+            }
+        });
+        
+        // Ouvrir celle-ci
+        vignetteDepliable.classList.add('active');
+        
+        // Scroll doux vers la vignette dépliée
+        vignetteDepliable.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'nearest' 
+        });
+    });
+    
+    // Fermer en cliquant ailleurs sur la page
+    document.addEventListener('click', function(e) {
+        if (!vignetteDepliable.contains(e.target)) {
+            vignetteDepliable.classList.remove('active');
+        }
+    });
+    
+    // Empêcher la fermeture en cliquant dans le contenu dépliant
+    document.querySelector('.contenu-depliant').addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+});
+</script>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <img src="images/logo.png" alt="Logo" class="logo">
+    <span class="site-title">Bocaux d'Acqui</span>
+  </div>
+
+  <nav class="header-nav">
+    <a href="index.html">Accueil</a>
+    <a href="produits.html">Nos produits</a>
+    <a href="valeurs.html">Nos valeurs</a>
+    <a href="quisommesnous.html">Qui sommes-nous ?</a>
+    <a href="index.html#localisation">Où nous trouver ?</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+<div id="intro-text">Chargement du texte...</div>
+
+ <div class="hero">
+<img src="images/accueil.jpg" alt="Image d'accueil">
+</div>
+
+<section id="localisation">
+<section class="vignettes">
+  <div class="vignette">
+    <a href="valeurs.html">
+      <img src="https://via.placeholder.com/300x200" alt="Nos valeurs">
+      <h3>Nos valeurs</h3>
+    </a>
+  </div>
+  <div class="vignette">
+    <a href="quisommesnous.html">
+      <img src="https://via.placeholder.com/300x200" alt="Qui sommes-nous">
+      <h3>Qui sommes-nous ?</h3>
+    </a>
+  </div>
+  <div class="vignette depliable">
+    <div class="vignette-trigger">
+      <img src="https://via.placeholder.com/300x200" alt="Où nous trouver">
+      <h3>Où nous trouver <span class="fleche">▼</span></h3>
+    </div>
+    <div class="contenu-depliant">
+      <div class="sous-vignettes">
+        <div class="sous-vignette" data-section="chez-vous">
+          <h4>Chez vous</h4>
+          <p>Contenu à venir...</p>
+        </div>
+        <div class="sous-vignette" data-section="foires">
+          <h4>Foires et évènements</h4>
+          <p>Contenu à venir...</p>
+        </div>
+        <div class="sous-vignette" data-section="commerces">
+          <h4>Dans les commerces</h4>
+          <p>Contenu à venir...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+</main>
+
+<footer>© 2026 - Bocaux d'Aqui</footer>
+
+<script>
+fetch("intro.txt")
+  .then(response => response.text())
+  .then(text => {
+    document.getElementById("intro-text").innerText = text;
+  })
+  .catch(() => {
+    document.getElementById("intro-text").innerText =
+      "Impossible de charger le texte.";
+  });
+</script>
+</body>
+</html>

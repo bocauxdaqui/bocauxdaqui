@@ -1,0 +1,263 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    background-color: #fffbf1;
+    font-family: 'Bree Serif', serif;
+}
+
+/* HEADER FIXE */
+.site-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #a1a466;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    z-index: 1000;
+}
+
+/* LOGO + TITRE */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    height: 40px;
+}
+
+.site-title {
+    font-size: 2.6em;
+    color: #522b0d;
+}
+/* NAVIGATION */
+.header-nav a {
+    font-size: 1.4em;
+    color: #522b0d;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.header-nav a:hover {
+    color: #a15820;
+    transform: scale(1.1);
+}
+
+main {
+    padding: 120px 40px 40px;
+}
+
+.hero {
+    width: 100%;
+    text-align: center;
+}
+
+.hero img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+
+#intro-text {
+    font-family: 'Bree Serif', serif;
+    font-size: 1.8em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #522b0d;
+    text-align: center;
+
+
+}
+
+section {
+    margin-top: 80px;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 60px;
+}
+/* Section des vignettes */
+.vignettes {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 40px 0 80px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.vignette {
+    flex: 1;
+    min-width: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+    position: relative;
+    z-index: 1;
+}
+
+.vignette a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.vignette img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.vignette h3 {
+    padding: 15px;
+    margin: 0;
+    text-align: center;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Vignette dépliante spéciale */
+.vignette.depliable {
+    position: relative;
+    margin-bottom: 0;
+}
+
+.vignette-trigger {
+    cursor: pointer;
+}
+
+.fleche {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    font-size: 0.8em;
+}
+
+.vignette.depliable.active .fleche {
+    transform: rotate(180deg);
+}
+
+/* Contenu dépliant */
+.contenu-depliant {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.vignette.depliable.active {
+    z-index: 10;
+    margin-bottom: 300px; /* Ajustez cette valeur selon la hauteur du contenu */
+}
+
+.vignette.depliable.active .contenu-depliant {
+    display: block;
+    animation: slideDown 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sous-vignettes */
+.sous-vignettes {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.sous-vignette {
+    padding: 25px;
+    background: white;
+    border-radius: 8px;
+    border-top: 4px solid #222;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sous-vignette:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.sous-vignette h4 {
+    margin: 0 0 15px 0;
+    color: #222;
+    font-size: 1.2em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.sous-vignette p {
+    margin: 0;
+    color: #666;
+    line-height: 1.5;
+}
+/* Responsive */
+@media (max-width: 768px) {
+    .hero img {
+        height: 40vh;
+    }
+
+    .three-columns {
+        flex-direction: column;
+    }
+    .vignettes {
+        flex-direction: column;
+    }
+    
+    .vignette {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .vignette.depliable.active {
+        margin-bottom: 400px; /* Plus grand sur mobile */
+    }
+    
+    .sous-vignettes {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
